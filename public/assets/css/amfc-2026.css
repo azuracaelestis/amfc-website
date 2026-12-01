@@ -3392,6 +3392,844 @@ body {
 	}
 }
 
+/* --- Vehicle loan page (汽機車貸款, Figma 487:400, desktop) ---
+   PORT THIS. Written in px (not rem) because AMFC's custom.css forces html{font-size:1.1rem}. The
+   catch-all below pins font family/size on every descendant (a bare `*` rule of theirs would
+   otherwise win over inheritance); each component sets its own size after it. */
+.amfc-vl,
+.amfc-vl * {
+	font-family: var(--amfc-font-zh);
+	font-size: 16px;
+	color: var(--amfc-blue-900);
+	box-sizing: border-box;
+}
+
+.amfc-vl :where(h1, h2, h3, p, ul, ol) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Hero */
+.amfc-vl-hero {
+	position: relative;
+	height: 780px;
+	overflow: hidden;
+	background: url("../images/vehicle-loan/hero-bg.svg") top center / 100% 966px no-repeat, #b9c8ff;
+}
+
+.amfc-vl-hero__stage {
+	position: relative;
+	width: 1440px;
+	height: 100%;
+	margin-left: calc(50% - 720px);
+}
+
+.amfc-vl-hero__stage > img,
+.amfc-vl-hero__stage > .amfc-vl-tag,
+.amfc-vl-hero__title,
+.amfc-vl-hero__subtitle {
+	position: absolute;
+}
+
+.amfc-vl-hero__ellipse { left: 307px; top: 500px; width: 1341px; height: 1341px; max-width: none; }
+.amfc-vl-hero__sparkle { left: 891px; top: 259px; width: 232px; height: 107px; max-width: none; }
+.amfc-vl-hero__scooter { left: 1001px; top: 236px; width: 380px; height: 397px; max-width: none; transform: scaleX(-1); }
+.amfc-vl-hero__car { left: 504px; top: 315px; width: 523px; height: 347px; max-width: none; }
+.amfc-vl-hero__man { left: 808px; top: 273px; width: 376px; height: 474px; max-width: none; }
+
+.amfc-vl-hero__title {
+	left: 106px;
+	top: 289px;
+	font-size: 64px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.amfc-vl-hero__subtitle {
+	left: 106px;
+	top: 385px;
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.amfc-vl-tag {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 67px;
+	padding: 9px 0 0 11px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.4);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	overflow: hidden;
+}
+
+/* Blue left bar with the tag's own rounded left corners (Figma "Intersect"). */
+.amfc-vl-tag::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 11px;
+	background: var(--amfc-blue-600);
+}
+
+.amfc-vl-tag--term { left: 717px; top: 289px; width: 141px; }
+.amfc-vl-tag--max { left: 1071px; top: 239px; width: 127px; }
+
+.amfc-vl-tag__label {
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 22px;
+}
+
+.amfc-vl-tag--max .amfc-vl-tag__label { font-size: 14px; }
+
+.amfc-vl-tag__value {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 22px;
+}
+
+/* White sheet that slides up over the hero (Figma "Rectangle 45", 64px top corners). */
+.amfc-vl-sheet {
+	position: relative;
+	margin-top: -65px;
+	border-radius: 64px 64px 0 0;
+	background: var(--amfc-white);
+}
+
+/* Section tabs */
+.amfc-vl-tabs {
+	position: sticky;
+	top: 16px;
+	z-index: 20;
+	width: min(1330px, calc(100% - 110px));
+	margin: 26px auto 0;
+	border-radius: 100px;
+	background: var(--amfc-white);
+}
+
+.amfc-vl-tabs__list {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 75px;
+	padding-inline: 220px;
+}
+
+.amfc-vl-tabs__link {
+	position: relative;
+	display: block;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 32px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.amfc-vl-tabs__link::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 14px);
+	width: 134px;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--amfc-blue-600);
+	transform: translateX(-50%) scaleX(0);
+	transition: transform var(--amfc-duration-medium) var(--amfc-ease-out);
+}
+
+.amfc-vl-tabs__link.is-active,
+.amfc-vl-tabs__link:hover {
+	color: var(--amfc-blue-600);
+}
+
+.amfc-vl-tabs__link.is-active::after {
+	transform: translateX(-50%) scaleX(1);
+}
+
+/* Shared section bits */
+.amfc-vl-section {
+	scroll-margin-top: 0;
+}
+
+.amfc-vl__title {
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 32px;
+	text-align: center;
+}
+
+.amfc-vl__cta {
+	min-width: 204px;
+	height: 46px;
+	padding: 12px 24px;
+	border-radius: 100px;
+}
+
+.amfc-vl__cta::before { border-radius: 100px; }
+
+.amfc-vl__cta .amfc-btn__label {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 22px;
+	color: var(--amfc-white);
+}
+
+/* 貸款特色介紹 */
+.amfc-vl-features {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 153px 0 153px;
+}
+
+.amfc-vl-features__list {
+	display: grid;
+	grid-template-columns: repeat(4, 310px);
+	margin-top: 29px;
+}
+
+.amfc-vl-features__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.amfc-vl-features__item img {
+	width: 236px;
+	height: 236px;
+	object-fit: cover;
+}
+
+.amfc-vl-features__name {
+	margin-top: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.amfc-vl-features__desc {
+	margin-top: 8px;
+	font-size: 16px;
+	line-height: 22px;
+	white-space: nowrap;
+}
+
+.amfc-vl-features .amfc-vl__cta { margin-top: 88px; }
+
+/* 申貸流程 */
+.amfc-vl-process__panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 1342px;
+	max-width: calc(100% - 32px);
+	margin-inline: auto;
+	padding: 80px 0 7px;
+	border-radius: 64px;
+	background: linear-gradient(180deg, var(--amfc-mint-100), var(--amfc-white));
+}
+
+.amfc-vl-process__list {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, 248px);
+	column-gap: 48px;
+	margin-top: 57px;
+}
+
+/* Timeline rail through the four dots (centre of first to centre of last column). */
+.amfc-vl-process__list::before {
+	content: "";
+	position: absolute;
+	left: 124px;
+	right: 124px;
+	top: 268.5px; /* image 221 + gap 35 + dot radius 14.5 = dot centre, minus half the rail */
+	height: 4px;
+	border-radius: 2px;
+	background: var(--amfc-blue-600);
+}
+
+.amfc-vl-process__step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.amfc-vl-process__step img {
+	width: 221px;
+	height: 221px;
+	object-fit: cover;
+}
+
+.amfc-vl-process__dot {
+	position: relative;
+	z-index: 1;
+	width: 29px;
+	height: 29px;
+	margin-top: 35px;
+	border-radius: 50%;
+	background: var(--amfc-blue-600);
+}
+
+.amfc-vl-process__step:first-child .amfc-vl-process__dot::after {
+	content: "";
+	position: absolute;
+	inset: 8.5px;
+	border-radius: 50%;
+	background: var(--amfc-white);
+}
+
+.amfc-vl-process__card {
+	width: 248px;
+	margin-top: 48px;
+	padding: 12px 20px;
+	border-radius: 16px;
+	background: var(--amfc-white);
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	text-align: center;
+}
+
+.amfc-vl-process__name {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.amfc-vl-process__desc {
+	margin-top: 16px;
+	font-size: 16px;
+	line-height: 22px;
+}
+
+.amfc-vl-process .amfc-vl__cta { margin-top: 92px; }
+
+/* Band behind 申請條件 + 試算看看 (Figma "Group 32325") */
+.amfc-vl-band {
+	background: url("../images/vehicle-loan/band-bg.svg") calc(-19 / 1440 * 100vw) 294px / calc(100% * 1463 / 1444) 944px no-repeat;
+}
+
+/* 申請條件 */
+.amfc-vl-requirements {
+	padding-top: 192px;
+}
+
+.amfc-vl-requirements__list {
+	display: grid;
+	grid-template-columns: repeat(3, 371px);
+	justify-content: center;
+	margin-top: 53px;
+}
+
+.amfc-vl-requirements__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.amfc-vl-requirements__item img {
+	width: 282px;
+	height: 282px;
+	object-fit: cover;
+}
+
+.amfc-vl-requirements__name {
+	margin-top: 7px;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+}
+
+/* 試算看看 */
+.amfc-vl-calc {
+	padding-top: 206px;
+}
+
+.amfc-vl-calc__card {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	width: 1133px;
+	max-width: calc(100% - 32px);
+	margin: 64px auto 0;
+	padding: 45px 48px 42px 76px;
+	border-radius: 16px;
+	background: var(--amfc-white);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.amfc-vl-calc__form {
+	display: flex;
+	flex-direction: column;
+	gap: 36px;
+	width: 511px;
+	margin-top: 3.5px;
+}
+
+.amfc-vl-calc__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-bottom: 12px;
+}
+
+.amfc-vl-calc__row {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.amfc-vl-calc__label {
+	display: block;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.amfc-vl-calc__row .amfc-vl-calc__label { min-width: 57px; }
+
+.amfc-vl-calc__pills {
+	display: flex;
+	gap: 12px;
+}
+
+.amfc-vl-pill {
+	width: 108px;
+	padding: 10px;
+	border: 1px solid var(--amfc-blue-600);
+	border-radius: 20px;
+	background: transparent;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background var(--amfc-duration-fast) var(--amfc-ease-out);
+}
+
+.amfc-vl-pill--wide { width: 111px; border-radius: 100px; }
+
+.amfc-vl-pill.is-active {
+	background: var(--amfc-blue-600);
+	color: var(--amfc-white);
+	font-weight: 600;
+}
+
+.amfc-vl-calc__sliders {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.amfc-vl-calc__slider .amfc-vl-range { margin-top: 14px; }
+
+.amfc-vl-calc__scale {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 4px;
+	font-size: 16px;
+	line-height: 1.2;
+}
+
+.amfc-vl-calc__scale span { font-size: 16px; }
+
+.amfc-vl-calc__note {
+	font-size: 12px;
+	line-height: 1.2;
+	color: #b0b0b0;
+}
+
+/* Range slider: filled blue track up to the thumb (--vl-pct is set by the calculator script). */
+.amfc-vl-range {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 19px;
+	margin: 0;
+	background: transparent;
+	cursor: pointer;
+	--vl-pct: 20%;
+}
+
+.amfc-vl-range::-webkit-slider-runnable-track {
+	height: 8px;
+	border-radius: 4px;
+	background: linear-gradient(to right, var(--amfc-blue-600) var(--vl-pct), #d9d9d9 var(--vl-pct));
+}
+
+.amfc-vl-range::-moz-range-track {
+	height: 8px;
+	border-radius: 4px;
+	background: #d9d9d9;
+}
+
+.amfc-vl-range::-moz-range-progress {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--amfc-blue-600);
+}
+
+.amfc-vl-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 19px;
+	height: 19px;
+	margin-top: -5.5px;
+	border: 2px solid var(--amfc-white);
+	border-radius: 50%;
+	background: var(--amfc-blue-600);
+	box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+.amfc-vl-range::-moz-range-thumb {
+	width: 15px;
+	height: 15px;
+	border: 2px solid var(--amfc-white);
+	border-radius: 50%;
+	background: var(--amfc-blue-600);
+	box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+.amfc-vl-calc__result {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 33px;
+	width: 428px;
+	height: 388px;
+	padding: 77px 104px 0;
+	border-radius: 16px;
+	background: var(--amfc-lavender-150);
+}
+
+.amfc-vl-calc__result-title {
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.amfc-vl-calc__result-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-align: center;
+}
+
+.amfc-vl-calc__result-label {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.amfc-vl-calc__result-value,
+.amfc-vl-calc__result-value span {
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* 貸款資訊說明 */
+.amfc-vl-rates {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 186px;
+}
+
+.amfc-vl-rates__stats {
+	display: flex;
+	gap: 40px;
+	margin-top: 48px;
+}
+
+.amfc-vl-rates__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 99px;
+}
+
+.amfc-vl-rates__stat-value {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 32px;
+}
+
+.amfc-vl-rates__stat-label {
+	font-size: 16px;
+	line-height: 32px;
+}
+
+.amfc-vl-rates__table {
+	width: 691px;
+	margin: 24px 0 7px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid #c5d0f4;
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--amfc-white);
+}
+
+.amfc-vl-rates__table th,
+.amfc-vl-rates__table td {
+	width: 50%;
+	height: 49px;
+	padding: 0 12px;
+	border-bottom: 1px solid #c5d0f4;
+	font-size: 16px;
+	font-weight: 500;
+	text-align: center;
+}
+
+.amfc-vl-rates__table th + th,
+.amfc-vl-rates__table th + td {
+	border-left: 1px solid #c5d0f4;
+}
+
+.amfc-vl-rates__table thead th {
+	height: 59px;
+	background: var(--amfc-blue-600);
+	border-bottom: 0;
+	color: var(--amfc-white);
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.amfc-vl-rates__table tbody tr:nth-child(even) > * { background: #eef2ff; }
+.amfc-vl-rates__table tbody tr:last-child > * { border-bottom: 0; }
+
+.amfc-vl-rates__table .is-total td {
+	color: #1649bc;
+	font-weight: 700;
+}
+
+.amfc-vl-rates__note {
+	width: 698px;
+	margin-top: 24px;
+	font-size: 16px;
+	line-height: 32px;
+	text-align: center;
+}
+
+/* 請專人與我聯繫 */
+.amfc-vl-contact {
+	padding-top: 294px;
+}
+
+.amfc-vl-contact__inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 42px;
+}
+
+.amfc-vl-contact__form-col {
+	width: 543px;
+}
+
+.amfc-vl-contact__head {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 32px;
+}
+
+.amfc-vl-contact__title {
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.amfc-vl-contact__subtitle {
+	font-size: 16px;
+	line-height: 1.2;
+}
+
+.amfc-vl-form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.amfc-vl-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.amfc-vl-field label {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 17px;
+	letter-spacing: 0.28px;
+}
+
+.amfc-vl-field__req {
+	font-size: 14px;
+	color: #db0025;
+}
+
+.amfc-vl-field input,
+.amfc-vl-field select {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 38px;
+	padding: 0 12px;
+	border: 1px solid rgba(26, 47, 134, 0.5);
+	border-radius: 4px;
+	background: var(--amfc-white);
+	font-size: 14px;
+	line-height: 21px;
+}
+
+.amfc-vl-field select {
+	padding-right: 36px;
+	background-image: linear-gradient(45deg, transparent 50%, var(--amfc-blue-900) 50%), linear-gradient(135deg, var(--amfc-blue-900) 50%, transparent 50%);
+	background-position: calc(100% - 20px) 16px, calc(100% - 15px) 16px;
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+.amfc-vl-form__consent {
+	margin-top: 8px;
+	font-size: 10px;
+	line-height: 18px;
+}
+
+.amfc-vl-form__submit {
+	align-self: flex-start;
+	width: 155px;
+	height: 54px;
+	margin-top: 20px;
+	padding: 12px 24px;
+	border-radius: 100px;
+}
+
+.amfc-vl-form__submit::before { border-radius: 100px; }
+
+.amfc-vl-form__submit .amfc-btn__label {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--amfc-white);
+}
+
+.amfc-vl-contact__art {
+	position: relative;
+	flex: none;
+	width: 506px;
+	height: 586px;
+	overflow: hidden;
+}
+
+.amfc-vl-contact__art img {
+	position: absolute;
+	left: -27.31%;
+	top: 5.8%;
+	width: 144.71%;
+	height: 83.36%;
+	max-width: none;
+}
+
+/* 常見問題 */
+.amfc-vl-faq {
+	margin-top: 91px;
+	padding: 80px 64px;
+}
+
+.amfc-vl-faq .amfc-vl__title { line-height: 1.2; }
+
+.amfc-vl-faq__list {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 1192px;
+	max-width: 100%;
+	margin: 48px auto 0;
+}
+
+.amfc-vl-faq__item {
+	border-radius: 16px;
+	background: var(--amfc-lavender-150);
+}
+
+.amfc-vl-faq__heading { font-size: 24px; }
+
+.amfc-vl-faq__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	width: 100%;
+	padding: 24px;
+	border: 0;
+	background: transparent;
+	text-align: left;
+	cursor: pointer;
+}
+
+.amfc-vl-faq__q {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.amfc-vl-faq__icon {
+	position: relative;
+	flex: none;
+	width: 24px;
+	height: 24px;
+}
+
+.amfc-vl-faq__icon::before,
+.amfc-vl-faq__icon::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 16px;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--amfc-blue-900);
+	transform: translate(-50%, -50%);
+	transition: transform var(--amfc-duration-medium) var(--amfc-ease-out);
+}
+
+.amfc-vl-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+.amfc-vl-faq__toggle[aria-expanded="true"] .amfc-vl-faq__icon::after {
+	transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.amfc-vl-faq__panel {
+	padding: 0 24px 24px;
+}
+
+.amfc-vl-faq__panel p {
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.amfc-vl-tabs__link::after,
+	.amfc-vl-faq__icon::before,
+	.amfc-vl-faq__icon::after,
+	.amfc-vl-pill { transition: none; }
+}
+
 /* --- Footer --- */
 
 /* CORRECTED: real design (Figma get_design_context, node 87:76-138) has a WHITE footer with

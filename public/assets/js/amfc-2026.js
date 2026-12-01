@@ -693,6 +693,86 @@ window.AMFC = (function () {
 		update();
 	}
 
+	/* Vehicle loan page (汽機車貸款). Everything below no-ops when its markup is absent, so it is
+	   safe to load on every page. */
+
+	/* Highlights the sticky tab for the section currently crossing the middle of the viewport. */
+	function initVehicleLoanTabs() {
+		var links = document.querySelectorAll('[data-vl-tab]');
+		if (!links.length || !('IntersectionObserver' in window)) return;
+		var byId = {};
+		links.forEach(function (link) { byId[link.getAttribute('data-vl-tab')] = link; });
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				links.forEach(function (link) { link.classList.remove('is-active'); });
+				var active = byId[entry.target.id];
+				if (active) active.classList.add('is-active');
+			});
+		}, { rootMargin: '-40% 0px -55% 0px' });
+		Object.keys(byId).forEach(function (id) {
+			var section = document.getElementById(id);
+			if (section) observer.observe(section);
+		});
+	}
+
+	/* STUB pricing: fixed 15.99% APR, standard amortisation. AMFC replaces this with their real
+	   pricing at integration; the design's own sample table (NT$150,000 / 36 期 -> NT$5,272)
+	   uses the same rate, which is where the number comes from. */
+	function initVehicleLoanCalculator() {
+		var card = document.querySelector('[data-vl-calc]');
+		if (!card) return;
+		var amount = card.querySelector('[data-vl-amount]');
+		var term = card.querySelector('[data-vl-term]');
+		var out = card.querySelector('[data-vl-monthly]');
+		var monthlyRate = 0.1599 / 12;
+
+		function paint(input) {
+			var pct = (input.value - input.min) / (input.max - input.min) * 100;
+			input.style.setProperty('--vl-pct', pct + '%');
+		}
+
+		function update() {
+			var principal = Number(amount.value) * 10000;
+			var months = Number(term.value);
+			var monthly = principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+			out.textContent = Math.round(monthly).toLocaleString('en-US');
+			paint(amount);
+			paint(term);
+		}
+
+		amount.addEventListener('input', update);
+		term.addEventListener('input', update);
+		card.querySelectorAll('.amfc-vl-pill').forEach(function (pill) {
+			pill.addEventListener('click', function () {
+				var group = pill.parentNode;
+				group.querySelectorAll('.amfc-vl-pill').forEach(function (other) {
+					other.classList.toggle('is-active', other === pill);
+					other.setAttribute('aria-pressed', other === pill ? 'true' : 'false');
+				});
+			});
+		});
+		update();
+	}
+
+	function initVehicleLoanFaq() {
+		document.querySelectorAll('.amfc-vl-faq__toggle').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var panel = document.getElementById(btn.getAttribute('aria-controls'));
+				var open = btn.getAttribute('aria-expanded') === 'true';
+				btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+				if (panel) panel.hidden = open;
+			});
+		});
+	}
+
+	/* Visual-only form: blocks the native submit until AMFC wires the real endpoint. */
+	function initVehicleLoanForm() {
+		var form = document.querySelector('[data-vl-form]');
+		if (!form) return;
+		form.addEventListener('submit', function (event) { event.preventDefault(); });
+	}
+
 	function init() {
 		initNavAutoHide();
 		initPhilosophyWatermarkFade();
@@ -709,6 +789,10 @@ window.AMFC = (function () {
 		initWwdAccordionReveal('.amfc-en-whatwedo__image--3', 'amfcEnWwd3');
 		initWwdMobileImagePlacement();
 		initProductsCarouselDots();
+		initVehicleLoanTabs();
+		initVehicleLoanCalculator();
+		initVehicleLoanFaq();
+		initVehicleLoanForm();
 		/* AOS (loaded in layout/scripts) handles section reveals; the philosophy stack is
 		   CSS-only. Add future modules here. */
 	}
