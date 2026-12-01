@@ -3866,6 +3866,14 @@ body {
 	object-fit: cover;
 }
 
+/* The first illustration (the new man with the flag patch) fills more of its canvas than the other
+   two, so it reads too large: 5% smaller, scaled about the figure's feet (about 84% down the canvas)
+   so the gap to its label stays the same. The `scale` property composes with the hover transform. */
+.amfc-vl-requirements__item:first-child .amfc-vl-requirements__art {
+	scale: 0.95;
+	transform-origin: 50% 84%;
+}
+
 .amfc-vl-requirements__body { z-index: 1; }
 .amfc-vl-requirements__fist { z-index: 0; }
 .amfc-vl-requirements__spark { z-index: 2; }
