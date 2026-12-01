@@ -41,7 +41,13 @@
 			</form>
 		</div>
 		<div class="amfc-vl-contact__art" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true" data-aos-delay="200">
-			<img src="<?= e(asset('images/vehicle-loan/contact.png')) ?>" alt="<?= e(t('vehicle.contact.image_alt')) ?>" width="732" height="488" loading="lazy" />
+			<?php /* Three layers on one canvas: the man, the envelope bubble and the yellow dashes (split so the bubble can
+			         pop in and wiggle, see .amfc-vl-contact__bubble in the CSS). Only the man carries the alt text. */ ?>
+			<span class="amfc-vl-contact__scene">
+				<img class="amfc-vl-contact__man" src="<?= e(asset('images/vehicle-loan/contact.png')) ?>" alt="<?= e(t('vehicle.contact.image_alt')) ?>" width="732" height="488" loading="lazy" />
+				<img class="amfc-vl-contact__dashes" src="<?= e(asset('images/vehicle-loan/contact-dashes.png')) ?>" alt="" width="732" height="488" loading="lazy" aria-hidden="true" />
+				<img class="amfc-vl-contact__bubble" src="<?= e(asset('images/vehicle-loan/contact-bubble.png')) ?>" alt="" width="732" height="488" loading="lazy" aria-hidden="true" />
+			</span>
 		</div>
 	</div>
 </section>
