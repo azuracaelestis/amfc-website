@@ -4021,6 +4021,16 @@ body {
 
 .amfc-vl-pill--wide { width: 111px; border-radius: 100px; }
 
+/* Hover: the unselected pill picks up a pale blue fill; the selected one lightens a step (same
+   blue-550 the hero CTA uses on hover). */
+.amfc-vl-pill:hover {
+	background: var(--amfc-lavender-150);
+}
+
+.amfc-vl-pill.is-active:hover {
+	background: var(--amfc-blue-550);
+}
+
 .amfc-vl-pill.is-active {
 	background: var(--amfc-blue-600);
 	color: var(--amfc-white);
