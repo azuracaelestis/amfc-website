@@ -4,8 +4,9 @@
 $rows = ['principal', 'term', 'rate', 'monthly', 'interest', 'total'];
 ?>
 <section class="amfc-vl-section amfc-vl-rates">
-	<h2 class="amfc-vl__title"><?= e(t('vehicle.rates.title')) ?></h2>
-	<div class="amfc-vl-rates__stats">
+	<?php /* Dissolve reveal (opacity only, once): each block fades in as it scrolls into view. */ ?>
+	<h2 class="amfc-vl__title" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true"><?= e(t('vehicle.rates.title')) ?></h2>
+	<div class="amfc-vl-rates__stats" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true" data-aos-delay="100">
 		<div class="amfc-vl-rates__stat">
 			<p class="amfc-vl-rates__stat-value"><?= e(t('vehicle.rates.term.value')) ?></p>
 			<p class="amfc-vl-rates__stat-label"><?= e(t('vehicle.rates.term.label')) ?></p>
@@ -15,7 +16,7 @@ $rows = ['principal', 'term', 'rate', 'monthly', 'interest', 'total'];
 			<p class="amfc-vl-rates__stat-label"><?= e(t('vehicle.rates.apr.value')) ?></p>
 		</div>
 	</div>
-	<table class="amfc-vl-rates__table">
+	<table class="amfc-vl-rates__table" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true" data-aos-delay="100">
 		<thead>
 			<tr><th scope="col"><?= e(t('vehicle.rates.table.item')) ?></th><th scope="col"><?= e(t('vehicle.rates.table.amount')) ?></th></tr>
 		</thead>
@@ -28,5 +29,5 @@ $rows = ['principal', 'term', 'rate', 'monthly', 'interest', 'total'];
 			<?php endforeach; ?>
 		</tbody>
 	</table>
-	<p class="amfc-vl-rates__note"><?= e(t('vehicle.rates.note')) ?></p>
+	<p class="amfc-vl-rates__note" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true"><?= e(t('vehicle.rates.note')) ?></p>
 </section>

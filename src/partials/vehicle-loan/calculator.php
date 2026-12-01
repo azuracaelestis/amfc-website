@@ -5,7 +5,11 @@
 ?>
 <section id="calculator" class="amfc-vl-section amfc-vl-calc">
 	<h2 class="amfc-vl__title"><?= e(t('vehicle.calc.title')) ?></h2>
-	<div class="amfc-vl-calc__card" data-vl-calc>
+	<?php /* The card dissolves in (opacity only, no movement), once, when it reaches the middle of the screen.
+	         The two stars are children of the card, so they dissolve in with it and then blink on their own. */ ?>
+	<div class="amfc-vl-calc__card" data-vl-calc data-aos="fade" data-aos-duration="1100" data-aos-easing="ease-in-out" data-aos-once="true" data-aos-anchor-placement="top-center">
+		<img class="amfc-vl-calc__star amfc-vl-calc__star--left" src="<?= e(asset('images/vehicle-loan/calc-star-left.svg')) ?>" alt="" width="37" height="39" aria-hidden="true" />
+		<img class="amfc-vl-calc__star amfc-vl-calc__star--right" src="<?= e(asset('images/vehicle-loan/calc-star-right.svg')) ?>" alt="" width="44" height="46" aria-hidden="true" />
 		<div class="amfc-vl-calc__form">
 			<div class="amfc-vl-calc__choices">
 				<div class="amfc-vl-calc__row">

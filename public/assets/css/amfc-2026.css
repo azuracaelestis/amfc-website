@@ -3479,6 +3479,7 @@ body {
 }
 
 .amfc-vl-tag--term { left: 717px; top: 289px; width: 141px; }
+.amfc-vl-tag--term::before { background: var(--amfc-gold-300); }
 .amfc-vl-tag--max { left: 1071px; top: 239px; width: 127px; }
 
 .amfc-vl-tag__label {
@@ -3498,9 +3499,91 @@ body {
 /* White sheet that slides up over the hero (Figma "Rectangle 45", 64px top corners). */
 .amfc-vl-sheet {
 	position: relative;
+	display: flow-root; /* stops the tab bar's 26px top margin collapsing through and pushing the sheet down */
 	margin-top: -65px;
 	border-radius: 64px 64px 0 0;
 	background: var(--amfc-white);
+}
+
+/* Hero entrance + idle motion. Opt-in under no-preference, so reduced-motion visitors (and any
+   browser that doesn't report the feature) just get the finished hero. Each element runs its
+   entrance first, then (where it has one) an idle loop that starts the moment the entrance ends,
+   so the two never overlap on `transform`. */
+@media (prefers-reduced-motion: no-preference) {
+	.amfc-vl-hero__title { animation: amfc-vl-rise 700ms cubic-bezier(0.25, 1, 0.5, 1) 0ms both; }
+	.amfc-vl-hero__subtitle { animation: amfc-vl-rise 700ms cubic-bezier(0.25, 1, 0.5, 1) 150ms both; }
+	.amfc-vl-hero__ellipse { animation: amfc-vl-fade 900ms ease-out 0ms both; }
+	.amfc-vl-hero__car { animation: amfc-vl-car-in 800ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+	/* Idle delay = entrance delay + duration (400+700), so the loop starts as the entrance ends.
+	   Only the person idles; the car and scooter stay still once they arrive. */
+	.amfc-vl-hero__man {
+		animation:
+			amfc-vl-rise-far 700ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both,
+			amfc-vl-breathe 5.2s ease-in-out 1100ms infinite;
+	}
+	.amfc-vl-hero__scooter { animation: amfc-vl-scooter-in 800ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both; }
+	.amfc-vl-hero__sparkle {
+		animation:
+			amfc-vl-pop 600ms ease-out 1100ms both,
+			amfc-vl-twinkle 3s ease-in-out 1700ms infinite;
+	}
+	.amfc-vl-tag--term {
+		animation:
+			amfc-vl-pop 450ms var(--amfc-ease-spring) 900ms both,
+			amfc-vl-float 5s ease-in-out 1350ms infinite;
+	}
+	.amfc-vl-tag--max {
+		animation:
+			amfc-vl-pop 450ms var(--amfc-ease-spring) 1050ms both,
+			amfc-vl-float 6s ease-in-out 1500ms infinite;
+	}
+	.amfc-vl-tabs { animation: amfc-vl-fade 500ms ease-out 1200ms both; }
+}
+
+@keyframes amfc-vl-rise {
+	from { opacity: 0; transform: translateY(28px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes amfc-vl-rise-far {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes amfc-vl-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes amfc-vl-car-in {
+	from { opacity: 0; transform: translateX(-140px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+/* The scooter is mirrored (scaleX(-1)), so every frame keeps that flip. */
+@keyframes amfc-vl-scooter-in {
+	from { opacity: 0; transform: translateX(140px) scaleX(-1); }
+	to { opacity: 1; transform: translateX(0) scaleX(-1); }
+}
+
+@keyframes amfc-vl-pop {
+	from { opacity: 0; transform: scale(0.6); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes amfc-vl-float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-6px); }
+}
+
+@keyframes amfc-vl-breathe {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-3px); }
+}
+
+@keyframes amfc-vl-twinkle {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.55; transform: scale(0.94); }
 }
 
 /* Section tabs */
@@ -3638,16 +3721,25 @@ body {
 	background: linear-gradient(180deg, var(--amfc-mint-100), var(--amfc-white));
 }
 
-.amfc-vl-process__list {
+.amfc-vl-process__timeline {
 	position: relative;
-	display: grid;
-	grid-template-columns: repeat(4, 248px);
-	column-gap: 48px;
 	margin-top: 57px;
 }
 
-/* Timeline rail through the four dots (centre of first to centre of last column). */
-.amfc-vl-process__list::before {
+.amfc-vl-process__list {
+	display: grid;
+	grid-template-columns: repeat(4, 248px);
+	column-gap: 48px;
+}
+
+/* Timeline rail through the four dots (centre of first to centre of last column). ::before is
+   the full-length track; ::after is the blue fill. At rest the fill is complete (that is also what
+   no-JS / reduced-motion visitors see); once AOS has set the list up, the fill starts empty and
+   grows left to right when the list scrolls in, taking 600ms per dot gap so it reaches each dot at
+   the same moment that step's own reveal begins (steps are delayed 0/600/1200/1800ms in
+   process.php). */
+.amfc-vl-process__timeline::before,
+.amfc-vl-process__timeline::after {
 	content: "";
 	position: absolute;
 	left: 124px;
@@ -3658,8 +3750,19 @@ body {
 	background: var(--amfc-blue-600);
 }
 
+.amfc-vl-process__timeline::before { background: #cdd6f8; }
+
+.amfc-vl-process__timeline::after {
+	transform-origin: left center;
+	transition: transform 1800ms linear;
+}
+
+.amfc-vl-process__timeline[data-aos]:not(.aos-animate)::after { transform: scaleX(0); }
+
+
 .amfc-vl-process__step {
 	position: relative;
+	z-index: 1; /* above the rail, which is painted by the list's pseudo-elements */
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -3681,13 +3784,24 @@ body {
 	background: var(--amfc-blue-600);
 }
 
-.amfc-vl-process__step:first-child .amfc-vl-process__dot::after {
+/* White centre of each dot: at rest (no JS / reduced motion) all four are filled in. Once AOS has
+   set the step up, the centre starts empty and grows in 350ms after the step's own fade begins
+   (steps start at 0/600/1200/1800ms, so the centres land one by one: 350/950/1550/2150ms). */
+.amfc-vl-process__dot::after {
 	content: "";
 	position: absolute;
 	inset: 8.5px;
 	border-radius: 50%;
 	background: var(--amfc-white);
+	transition: transform 400ms var(--amfc-ease-out);
 }
+
+.amfc-vl-process__step[data-aos]:not(.aos-animate) .amfc-vl-process__dot::after { transform: scale(0); }
+
+.amfc-vl-process__step[data-aos].aos-animate:nth-child(1) .amfc-vl-process__dot::after { transition-delay: 350ms; }
+.amfc-vl-process__step[data-aos].aos-animate:nth-child(2) .amfc-vl-process__dot::after { transition-delay: 950ms; }
+.amfc-vl-process__step[data-aos].aos-animate:nth-child(3) .amfc-vl-process__dot::after { transition-delay: 1550ms; }
+.amfc-vl-process__step[data-aos].aos-animate:nth-child(4) .amfc-vl-process__dot::after { transition-delay: 2150ms; }
 
 .amfc-vl-process__card {
 	width: 248px;
@@ -3715,6 +3829,7 @@ body {
 
 /* Band behind 申請條件 + 試算看看 (Figma "Group 32325") */
 .amfc-vl-band {
+	overflow-x: clip; /* the stars hang outside the card; keep them from widening the page on narrow screens */
 	background: url("../images/vehicle-loan/band-bg.svg") calc(-19 / 1440 * 100vw) 294px / calc(100% * 1463 / 1444) 944px no-repeat;
 }
 
@@ -3736,10 +3851,76 @@ body {
 	align-items: center;
 }
 
-.amfc-vl-requirements__item img {
+.amfc-vl-requirements__art {
+	position: relative;
+	display: block;
+	width: 282px;
+	height: 282px;
+}
+
+.amfc-vl-requirements__art img {
+	position: absolute;
+	inset: 0;
 	width: 282px;
 	height: 282px;
 	object-fit: cover;
+}
+
+.amfc-vl-requirements__body { z-index: 1; }
+.amfc-vl-requirements__fist { z-index: 0; }
+.amfc-vl-requirements__spark { z-index: 2; }
+.amfc-vl-requirements__spark--lg { transform-origin: 78.6% 29.7%; /* centre of the big star on the 640px canvas */ }
+.amfc-vl-requirements__spark--sm { transform-origin: 85.9% 38%; }
+.amfc-vl-requirements__head { z-index: 2; transform-origin: 43.1% 49.7%; /* the neck: (276, 318) of the 640px canvas */ }
+
+/* Hover: the illustration grows, and in the first one the raised fist lifts a little further (it
+   is a separate layer behind the sleeve, so the wrist slides out of the cuff). The scale lives on
+   the art wrapper because the <li> itself carries AOS's reveal transform. Pointer devices without
+   reduced motion only. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.amfc-vl-requirements__art {
+		transition: transform var(--amfc-duration-base) var(--amfc-ease-out);
+	}
+
+	.amfc-vl-requirements__item:hover .amfc-vl-requirements__art {
+		transform: scale(1.1);
+	}
+
+	.amfc-vl-requirements__fist {
+		transition: transform 500ms var(--amfc-ease-spring);
+	}
+
+	.amfc-vl-requirements__item:hover .amfc-vl-requirements__fist {
+		transform: translateY(-6px);
+	}
+
+	/* The head is a separate layer pivoting at the neck: chin up, chin down, settle - twice per hover. */
+	.amfc-vl-requirements__item:hover .amfc-vl-requirements__head {
+		animation: amfc-vl-nod 1.4s ease-in-out 2;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	/* Sparkles blink for as long as the pointer is over the icon; the small one runs a beat behind. */
+	.amfc-vl-requirements__item:hover .amfc-vl-requirements__spark--lg {
+		animation: amfc-vl-blink 0.9s ease-in-out infinite;
+	}
+
+	.amfc-vl-requirements__item:hover .amfc-vl-requirements__spark--sm {
+		animation: amfc-vl-blink 0.9s ease-in-out 0.3s infinite;
+	}
+}
+
+@keyframes amfc-vl-blink {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.1; transform: scale(0.7); }
+}
+
+@keyframes amfc-vl-nod {
+	0%, 100% { transform: rotate(0deg); }
+	25% { transform: rotate(-6deg); }
+	55% { transform: rotate(4deg); }
+	80% { transform: rotate(-2deg); }
 }
 
 .amfc-vl-requirements__name {
@@ -3761,11 +3942,33 @@ body {
 	align-items: flex-start;
 	width: 1133px;
 	max-width: calc(100% - 32px);
+	position: relative;
 	margin: 64px auto 0;
 	padding: 45px 48px 42px 76px;
 	border-radius: 16px;
 	background: var(--amfc-white);
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Decorative stars either side of the card (they used to be baked into the band background).
+   Offsets are the Figma star centres relative to the card's top-left corner. */
+.amfc-vl-calc__star {
+	position: absolute;
+	pointer-events: none;
+}
+
+.amfc-vl-calc__star--left { left: -86px; top: 124px; width: 36.6px; height: 38.8px; }
+.amfc-vl-calc__star--right { left: 1177px; top: 152px; width: 43.9px; height: 46.5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Different periods so the two never blink in step. */
+	.amfc-vl-calc__star--left { animation: amfc-vl-star-blink 1.8s ease-in-out infinite; }
+	.amfc-vl-calc__star--right { animation: amfc-vl-star-blink 2.3s ease-in-out 0.6s infinite; }
+}
+
+@keyframes amfc-vl-star-blink {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.2; transform: scale(0.75); }
 }
 
 .amfc-vl-calc__form {
@@ -4026,7 +4229,7 @@ body {
 
 /* 請專人與我聯繫 */
 .amfc-vl-contact {
-	padding-top: 294px;
+	padding-top: 196px;
 }
 
 .amfc-vl-contact__inner {
@@ -4222,6 +4425,21 @@ body {
 	font-size: 16px;
 	line-height: 1.6;
 }
+
+.amfc-vl-faq__panel p + p { margin-top: 12px; }
+
+/* Bulleted answers (the global reset above zeroes list styling, so the bullets are restored here). */
+.amfc-vl-faq__bullets {
+	padding-left: 24px;
+	list-style: disc;
+}
+
+.amfc-vl-faq__bullets li {
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.amfc-vl-faq__bullets li + li { margin-top: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
 	.amfc-vl-tabs__link::after,

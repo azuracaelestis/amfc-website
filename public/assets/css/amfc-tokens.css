@@ -25,6 +25,7 @@
 	--amfc-gray-600: #52586b;
 	--amfc-gray-100: #f4f5fa;
 	--amfc-lavender-150: #ecf0ff; /* vehicle-loan calculator result panel + FAQ rows (Figma 487:584) */
+	--amfc-gold-300: #fcd163; /* vehicle-loan hero term-tag side bar (Figma 487:409) */
 	--amfc-white: #ffffff;
 
 	/* semantic tier — components consume these, never the primitive tier directly */
