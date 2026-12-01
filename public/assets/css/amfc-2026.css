@@ -4287,6 +4287,7 @@ body {
 
 .amfc-vl-field input,
 .amfc-vl-field select {
+	transition: border-color var(--amfc-duration-fast) var(--amfc-ease-out), box-shadow var(--amfc-duration-fast) var(--amfc-ease-out);
 	-webkit-appearance: none;
 	appearance: none;
 	width: 100%;
@@ -4297,6 +4298,20 @@ body {
 	background: var(--amfc-white);
 	font-size: 14px;
 	line-height: 21px;
+}
+
+/* Focus: solid blue border plus a soft ring. This replaces the generic outline for these fields
+   (the ring is the visible focus indicator, so keyboard users still see where they are). */
+.amfc-vl-field input:hover,
+.amfc-vl-field select:hover {
+	border-color: rgba(26, 47, 134, 0.8);
+}
+
+.amfc-vl-field input:focus,
+.amfc-vl-field select:focus {
+	border-color: var(--amfc-blue-600);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(45, 80, 215, 0.22);
 }
 
 .amfc-vl-field select {

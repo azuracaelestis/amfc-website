@@ -5,7 +5,8 @@
 ?>
 <section id="contact" class="amfc-vl-section amfc-vl-contact">
 	<div class="amfc-vl-contact__inner">
-		<div class="amfc-vl-contact__form-col">
+		<?php /* Dissolve reveal (opacity only, once): the form first, the illustration 200ms behind it. */ ?>
+		<div class="amfc-vl-contact__form-col" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true">
 			<header class="amfc-vl-contact__head">
 				<h2 class="amfc-vl-contact__title"><?= e(t('vehicle.contact.title')) ?></h2>
 				<p class="amfc-vl-contact__subtitle"><?= e(t('vehicle.contact.subtitle')) ?></p>
@@ -39,7 +40,7 @@
 				<button type="submit" class="btn btn-primary rounded-pill amfc-btn amfc-vl-form__submit" data-track="vehicle-contact-submit"><span class="amfc-btn__label"><?= e(t('vehicle.contact.submit')) ?></span></button>
 			</form>
 		</div>
-		<div class="amfc-vl-contact__art">
+		<div class="amfc-vl-contact__art" data-aos="fade" data-aos-duration="1000" data-aos-easing="ease-in-out" data-aos-once="true" data-aos-delay="200">
 			<img src="<?= e(asset('images/vehicle-loan/contact.png')) ?>" alt="<?= e(t('vehicle.contact.image_alt')) ?>" width="732" height="488" loading="lazy" />
 		</div>
 	</div>
