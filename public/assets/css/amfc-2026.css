@@ -4534,6 +4534,338 @@ body {
 	.amfc-vl-pill { transition: none; }
 }
 
+/* --- Vehicle loan page: mobile (Figma 491:81, 375px frame) ---
+   PORT THIS. Kept after every desktop .amfc-vl rule above so equal-specificity overrides win by
+   order. Same markup and animations as desktop; only layout, sizes and the timeline direction change. */
+@media (max-width: 991.98px) {
+	/* Hero: the frame's own 375px stage, centred; the gradient behind it spans the full width. */
+	.amfc-vl-hero {
+		height: 715px;
+		background-size: 100% 928px;
+	}
+
+	.amfc-vl-hero__stage {
+		width: 375px;
+		margin-left: calc(50% - 187.5px);
+	}
+
+	.amfc-vl-hero__ellipse { left: -309px; top: 517px; width: 1001px; height: 1001px; }
+	.amfc-vl-hero__sparkle { left: 108px; top: 291px; width: 232px; height: 107px; }
+	.amfc-vl-hero__scooter { left: 180px; top: 390px; width: 216px; height: 226px; }
+	.amfc-vl-hero__car { left: -5px; top: 422px; width: 285px; height: 189px; }
+	.amfc-vl-hero__man { left: 80px; top: 348px; width: 287px; height: 361px; }
+
+	.amfc-vl-hero__title { left: 29px; top: 147px; font-size: 42px; }
+	.amfc-vl-hero__subtitle { left: 29px; top: 208px; font-size: 24px; }
+
+	.amfc-vl-tag { padding: 5px 0 0 9px; }
+	.amfc-vl-tag::before { width: 9px; }
+	.amfc-vl-tag--term { left: 29px; top: 339px; width: 110px; height: 53px; }
+	.amfc-vl-tag--max { left: 205px; top: 289px; width: 127px; height: 59px; padding: 7px 0 0 10px; }
+	.amfc-vl-tag__label,
+	.amfc-vl-tag--max .amfc-vl-tag__label { font-size: 12px; line-height: 20px; }
+	.amfc-vl-tag__value { font-size: 16px; line-height: 22px; }
+
+	.amfc-vl-sheet {
+		margin-top: -32px;
+		border-radius: 32px 32px 0 0;
+	}
+
+	/* Tabs: a horizontally scrolling row of pills that sticks to the top of the screen. */
+	.amfc-vl-tabs {
+		top: 0;
+		width: 100%;
+		margin-top: 55px;
+		border-radius: 0;
+	}
+
+	.amfc-vl-tabs__list {
+		justify-content: flex-start;
+		gap: 8px;
+		height: auto;
+		padding: 12px 25px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.amfc-vl-tabs__list::-webkit-scrollbar { display: none; }
+
+	/* Mouse drag-to-scroll (see initVehicleLoanTabDrag); touch swipes natively. */
+	.amfc-vl-tabs__list,
+	.amfc-vl-tabs__link { cursor: grab; user-select: none; }
+
+	.amfc-vl-tabs__list.is-dragging,
+	.amfc-vl-tabs__list.is-dragging .amfc-vl-tabs__link { cursor: grabbing; }
+	.amfc-vl-tabs__list li { flex: none; }
+
+	.amfc-vl-tabs__link {
+		padding: 11px 23px;
+		border: 1px solid #2a2a2a;
+		border-radius: 100px;
+		color: #2a2a2a;
+		font-size: 18px;
+		line-height: 28px;
+	}
+
+	.amfc-vl-tabs__link::after { display: none; }
+	.amfc-vl-tabs__link:hover { color: #2a2a2a; }
+
+	.amfc-vl-tabs__link.is-active {
+		border-color: var(--amfc-blue-600);
+		background: var(--amfc-blue-600);
+		color: var(--amfc-white);
+	}
+
+	.amfc-vl__title { font-size: 28px; line-height: 32px; }
+
+	/* 貸款特色介紹: one column. */
+	.amfc-vl-features { padding: 91px 18px 139px; }
+
+	.amfc-vl-features__list {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		margin-top: 42px;
+	}
+
+	.amfc-vl-features__name { font-size: 20px; }
+
+	.amfc-vl-features .amfc-vl__cta {
+		width: 100%;
+		max-width: 339px;
+		height: 38px;
+		margin-top: 52px;
+		padding-block: 8px;
+	}
+
+	/* 申貸流程: the timeline turns vertical, rail and dots down the left, one step per row. The
+	   design has no second 線上申請 button here. */
+	.amfc-vl-process__panel {
+		width: calc(100% - 34px);
+		max-width: 460px;
+		padding: 51px 0 0;
+		border-radius: 32px;
+		background: linear-gradient(180deg, var(--amfc-mint-100), var(--amfc-white) 982px);
+	}
+
+	.amfc-vl-process .amfc-vl__cta { display: none; }
+
+	/* Tapping the tab: stop short enough that the panel title clears the 76px sticky tab bar. */
+	.amfc-vl-process { scroll-margin-top: 44px; }
+
+	.amfc-vl-process__timeline {
+		align-self: stretch;
+		margin-top: 49px;
+	}
+
+	.amfc-vl-process__list {
+		display: flex;
+		flex-direction: column;
+		gap: 52px;
+	}
+
+	.amfc-vl-process__step { padding: 0 20px 0 66px; }
+	.amfc-vl-process__step img { max-width: 100%; }
+
+	.amfc-vl-process__card {
+		width: 100%;
+		max-width: 248px;
+		min-height: 88px;
+		margin-top: 0;
+	}
+
+	.amfc-vl-process__name { font-size: 20px; }
+	.amfc-vl-process__desc { margin-top: 12px; }
+
+	/* Dot sits level with the middle of its step's card. */
+	.amfc-vl-process__dot {
+		position: absolute;
+		left: 21.5px;
+		bottom: 29.5px;
+		margin: 0;
+	}
+
+	.amfc-vl-process__timeline::before,
+	.amfc-vl-process__timeline::after {
+		left: 34px;
+		right: auto;
+		top: -59px;
+		bottom: 44px;
+		width: 4px;
+		height: auto;
+	}
+
+	.amfc-vl-process__timeline::after {
+		transform-origin: center top;
+		transition: transform 2400ms linear;
+	}
+
+	.amfc-vl-process__timeline[data-aos]:not(.aos-animate)::after { transform: scaleY(0); }
+
+	/* Each step reveals as it scrolls in (see the script), so its dot fills straight after. */
+	.amfc-vl-process__step[data-aos].aos-animate:nth-child(n) .amfc-vl-process__dot::after { transition-delay: 350ms; }
+
+	/* 申請條件 */
+	.amfc-vl-requirements { padding-top: 135px; }
+
+	.amfc-vl-requirements__list {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		margin-top: 32px;
+	}
+
+	.amfc-vl-requirements__name { font-size: 16px; }
+
+	/* 試算看看: the band behind it is a plain gradient with a white wedge at its foot. */
+	.amfc-vl-band { background: none; }
+
+	.amfc-vl-calc {
+		position: relative;
+		padding-top: 134px;
+	}
+
+	.amfc-vl-calc::before,
+	.amfc-vl-calc::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		pointer-events: none;
+	}
+
+	.amfc-vl-calc::before {
+		top: 100px;
+		height: 586px;
+		background: linear-gradient(180deg, var(--amfc-white) 26%, #ebefff);
+	}
+
+	.amfc-vl-calc::after {
+		top: 585px;
+		height: 101px;
+		background: url("../images/vehicle-loan/band-wave-mobile.svg") center / 100% 100% no-repeat;
+	}
+
+	.amfc-vl-calc > .amfc-vl__title { position: relative; z-index: 1; }
+
+	.amfc-vl-calc__card {
+		z-index: 1;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		width: calc(100% - 54px);
+		max-width: 321px;
+		margin-top: 32px;
+		padding: 24px 24px 42px;
+	}
+
+	.amfc-vl-calc__star { display: none; }
+
+	.amfc-vl-calc__form {
+		width: 100%;
+		gap: 18px;
+		margin-top: 0;
+	}
+
+	.amfc-vl-calc__choices { margin-bottom: 30px; }
+
+	.amfc-vl-calc__row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.amfc-vl-calc__pills { flex-direction: column; }
+	.amfc-vl-pill,
+	.amfc-vl-pill--wide { width: 100%; min-height: 39px; }
+
+	.amfc-vl-calc__result {
+		gap: 12px;
+		width: 100%;
+		max-width: 279px;
+		height: auto;
+		padding: 36px 29px 35px;
+	}
+
+	.amfc-vl-calc__result-title { font-size: 20px; }
+	.amfc-vl-calc__result-label { font-size: 16px; }
+	.amfc-vl-calc__result-value,
+	.amfc-vl-calc__result-value span { font-size: 24px; }
+
+	.amfc-vl-calc__result .amfc-vl__cta {
+		width: 100%;
+		min-width: 0;
+		height: 38px;
+		padding-block: 8px;
+	}
+
+	/* 貸款資訊說明 */
+	.amfc-vl-rates { padding: 100px 20px 0; }
+	.amfc-vl-rates__stats { margin-top: 32px; }
+
+	.amfc-vl-rates__table {
+		width: 100%;
+		max-width: 335px;
+		margin: 32px 0 0;
+	}
+
+	.amfc-vl-rates__table th,
+	.amfc-vl-rates__table td { height: 40px; font-size: 14px; }
+	.amfc-vl-rates__table thead th { height: 48px; font-size: 14px; }
+
+	.amfc-vl-rates__note {
+		width: 100%;
+		max-width: 335px;
+		margin-top: 32px;
+		font-size: 12px;
+		line-height: 22px;
+	}
+
+	/* 請專人與我聯繫: form only (the mobile frame has no illustration). */
+	.amfc-vl-contact { padding: 115px 22px 0; }
+	.amfc-vl-contact__inner { display: block; }
+	.amfc-vl-contact__form-col { width: 100%; max-width: 332px; margin-inline: auto; }
+	.amfc-vl-contact__art { display: none; }
+	.amfc-vl-contact__head { text-align: center; }
+	.amfc-vl-contact__title { font-size: 28px; }
+	.amfc-vl-contact__subtitle { font-size: 16px; }
+	.amfc-vl-contact__head { margin-bottom: 29px; }
+
+	/* 16px in the inputs stops iOS zooming the page when one is focused. */
+	.amfc-vl-field input,
+	.amfc-vl-field select { font-size: 16px; }
+
+	.amfc-vl-form__submit {
+		align-self: stretch;
+		width: 100%;
+		height: 38px;
+		margin-top: 8px;
+		padding-block: 8px;
+	}
+
+	/* 常見問題 */
+	.amfc-vl-faq {
+		margin-top: 64px;
+		padding: 80px 18px;
+	}
+
+	.amfc-vl-faq__list { width: 100%; }
+	.amfc-vl-faq__toggle { gap: 12px; }
+	.amfc-vl-faq__q { font-size: 16px; }
+	.amfc-vl-faq__panel p,
+	.amfc-vl-faq__bullets li { font-size: 14px; }
+}
+
+/* Narrower than the 375px frame (e.g. 320px): the centred stage would crop the left edge, so the
+   headline and the term tag are held 20px from the screen edge instead. */
+@media (max-width: 374.98px) {
+	.amfc-vl-hero__title,
+	.amfc-vl-hero__subtitle,
+	.amfc-vl-tag--term { left: calc(207.5px - 50vw); }
+}
+
 /* --- Footer --- */
 
 /* CORRECTED: real design (Figma get_design_context, node 87:76-138) has a WHITE footer with

@@ -68,14 +68,9 @@
 					</ul>
 				</div>
 			</div>
-			<!-- <picture>, not a duplicated <img> pair shown/hidden via CSS, per feedback ("make
-			     the logo a watermark") — mobile gets the same faint grey lockup already used for
-			     the KSP section's watermark (amfc-logo-grey.svg), desktop keeps the solid
-			     blue/gold mark. Same swap pattern as the app-download section's photo. -->
-			<picture>
-				<source media="(max-width: 991.98px)" srcset="<?= e(asset('images/amfc-logo-grey.svg')) ?>" />
-				<img class="amfc-footer__logo" src="<?= e(asset('images/footer-logo.svg')) ?>" alt="<?= e(t('footer.logo_alt')) ?>" />
-			</picture>
+			<!-- Coloured blue/gold mark on every width; mobile previously swapped in the grey
+			     watermark (amfc-logo-grey.svg), reverted per feedback ("supposed to be in color"). -->
+			<img class="amfc-footer__logo" src="<?= e(asset('images/footer-logo.svg')) ?>" alt="<?= e(t('footer.logo_alt')) ?>" />
 		</div>
 
 		<div class="amfc-footer__contact">

@@ -696,24 +696,88 @@ window.AMFC = (function () {
 	/* Vehicle loan page (汽機車貸款). Everything below no-ops when its markup is absent, so it is
 	   safe to load on every page. */
 
+	/* Mobile: the lists that reveal "one by one" are single columns taller than the screen, so a
+	   shared list anchor would play items before they are on screen. Let each item trigger itself.
+	   Must run before AOS.init() (it is called directly below, not from init()). */
+	function adjustVehicleLoanRevealsForMobile() {
+		if (!window.matchMedia || !window.matchMedia('(max-width: 991.98px)').matches) return;
+		document.querySelectorAll('.amfc-vl-features__item, .amfc-vl-requirements__item, .amfc-vl-process__step').forEach(function (item) {
+			item.removeAttribute('data-aos-anchor');
+			item.removeAttribute('data-aos-anchor-placement');
+			item.removeAttribute('data-aos-delay');
+		});
+		var timeline = document.querySelector('.amfc-vl-process__timeline');
+		if (timeline) timeline.setAttribute('data-aos-anchor-placement', 'top-center');
+	}
+
 	/* Highlights the sticky tab for the section currently crossing the middle of the viewport. */
 	function initVehicleLoanTabs() {
 		var links = document.querySelectorAll('[data-vl-tab]');
 		if (!links.length || !('IntersectionObserver' in window)) return;
 		var byId = {};
 		links.forEach(function (link) { byId[link.getAttribute('data-vl-tab')] = link; });
+		links[0].classList.add('is-active');
+
+		/* On mobile the tabs are a sideways-scrolling row: keep the active one in view. Scrolls only
+		   the row itself, never the page. */
+		function revealTab(link) {
+			var list = link.closest('ul');
+			if (list.scrollWidth <= list.clientWidth) return;
+			var offset = link.getBoundingClientRect().left - list.getBoundingClientRect().left;
+			list.scrollTo({ left: list.scrollLeft + offset - 25, behavior: 'smooth' });
+		}
 		var observer = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
 				if (!entry.isIntersecting) return;
 				links.forEach(function (link) { link.classList.remove('is-active'); });
 				var active = byId[entry.target.id];
-				if (active) active.classList.add('is-active');
+				if (active) {
+					active.classList.add('is-active');
+					revealTab(active);
+				}
 			});
 		}, { rootMargin: '-40% 0px -55% 0px' });
 		Object.keys(byId).forEach(function (id) {
 			var section = document.getElementById(id);
 			if (section) observer.observe(section);
 		});
+	}
+
+	/* Mouse drag for the sideways-scrolling tab row. Touch and trackpads already scroll it natively,
+	   so only mouse pointers are handled; a drag longer than 5px must not also count as a tab click. */
+	function initVehicleLoanTabDrag() {
+		var list = document.querySelector('.amfc-vl-tabs__list');
+		if (!list || !window.PointerEvent) return;
+		var startX = 0, startScroll = 0, down = false, dragged = false;
+
+		list.addEventListener('pointerdown', function (event) {
+			dragged = false;
+			if (event.pointerType !== 'mouse' || event.button !== 0 || list.scrollWidth <= list.clientWidth) return;
+			down = true;
+			startX = event.clientX;
+			startScroll = list.scrollLeft;
+		});
+		window.addEventListener('pointermove', function (event) {
+			if (!down) return;
+			var moved = event.clientX - startX;
+			if (!dragged && Math.abs(moved) < 5) return;
+			dragged = true;
+			list.classList.add('is-dragging');
+			list.scrollLeft = startScroll - moved;
+		});
+		function release() {
+			down = false;
+			list.classList.remove('is-dragging');
+		}
+		window.addEventListener('pointerup', release);
+		window.addEventListener('pointercancel', release);
+		/* Stop the browser's own "drag this link" ghost from taking over the gesture. */
+		list.addEventListener('dragstart', function (event) { event.preventDefault(); });
+		list.addEventListener('click', function (event) {
+			if (!dragged) return;
+			event.preventDefault();
+			dragged = false;
+		}, true);
 	}
 
 	/* STUB pricing: fixed 15.99% APR, standard amortisation. AMFC replaces this with their real
@@ -790,12 +854,15 @@ window.AMFC = (function () {
 		initWwdMobileImagePlacement();
 		initProductsCarouselDots();
 		initVehicleLoanTabs();
+		initVehicleLoanTabDrag();
 		initVehicleLoanCalculator();
 		initVehicleLoanFaq();
 		initVehicleLoanForm();
 		/* AOS (loaded in layout/scripts) handles section reveals; the philosophy stack is
 		   CSS-only. Add future modules here. */
 	}
+
+	adjustVehicleLoanRevealsForMobile();
 
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', init);
