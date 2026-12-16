@@ -34,7 +34,7 @@
 					<h3 class="amfc-service-card__title"><?= e(t('home.services.personal.title')) ?></h3>
 					<p class="amfc-service-card__body"><?= e(t('home.services.personal.body')) ?></p>
 				</div>
-				<a href="/product_2" class="btn btn-primary rounded-pill amfc-service-card__cta amfc-btn"><span class="amfc-btn__label"><?= e(t('home.services.personal.cta')) ?></span></a>
+				<a href="/personal-loan.php" class="btn btn-primary rounded-pill amfc-service-card__cta amfc-btn"><span class="amfc-btn__label"><?= e(t('home.services.personal.cta')) ?></span></a>
 			</div>
 		</div>
 	</div>

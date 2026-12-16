@@ -33,7 +33,7 @@
 					<div class="amfc-footer__col-title"><?= e(t('footer.col.services.title')) ?></div>
 					<ul>
 						<li><a href="/product_1"><?= e(t('footer.col.services.item1')) ?></a></li>
-						<li><a href="/product_2"><?= e(t('footer.col.services.item2')) ?></a></li>
+						<li><a href="/personal-loan.php"><?= e(t('footer.col.services.item2')) ?></a></li>
 						<li><a href="#app"><?= e(t('footer.col.services.item3')) ?></a></li>
 					</ul>
 				</div>

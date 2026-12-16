@@ -5160,3 +5160,60 @@ body {
 		order: 3; /* last — see .amfc-footer__contact/.amfc-footer__row's own order values */
 	}
 }
+
+/* Personal loan (Figma 496:88). Shares the .amfc-vl-* page styles; only the hero art and the contact
+   illustration differ. */
+.amfc-pl-hero .amfc-vl-hero__ellipse { left: 88px; top: 587px; width: 1675px; height: 1675px; }
+.amfc-pl-hero .amfc-vl-hero__man { left: 798px; top: 273px; width: 372px; height: 465px; }
+.amfc-pl-hero__coins { left: 549px; top: 562px; width: 257px; height: auto; }
+.amfc-pl-hero__star--top { left: 832px; top: 246px; width: 32px; height: auto; }
+.amfc-pl-hero__star--right { left: 1192px; top: 388px; width: 42px; height: auto; }
+.amfc-pl-hero .amfc-vl-hero__subtitle { top: 393px; line-height: 1.4; }
+.amfc-pl-hero .amfc-vl-tag { justify-content: center; padding: 0 0 0 11px; }
+.amfc-pl-hero .amfc-vl-tag--term { left: 645px; top: 305px; width: 151px; height: 82px; }
+.amfc-pl-hero .amfc-vl-tag--max { left: 1135px; top: 221px; width: 164px; height: 77px; }
+/* Contact illustration: the person sets the size; bubble and dashes overlay the same canvas and take
+   the vehicle page's pop / wiggle / blink animations, pivoting on their own positions. */
+.amfc-pl-contact__scene { position: relative; display: block; width: min(421px, 100%); margin-inline: auto; }
+.amfc-pl-contact__scene img { display: block; width: 100%; height: auto; }
+.amfc-pl-contact__scene .amfc-vl-contact__bubble,
+.amfc-pl-contact__scene .amfc-vl-contact__dashes { position: absolute; inset: 0; }
+.amfc-pl-contact__scene .amfc-vl-contact__bubble { transform-origin: 32.9% 38%; /* tip of the tail */ }
+.amfc-pl-contact__scene .amfc-vl-contact__dashes { transform-origin: 10% 8%; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.amfc-pl-hero__coins { animation: amfc-vl-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both; }
+	.amfc-pl-hero__star {
+		animation:
+			amfc-vl-pop 600ms ease-out 1100ms both,
+			amfc-vl-twinkle 3s ease-in-out 1700ms infinite;
+	}
+}
+
+/* No mobile frame supplied yet: interim positions on the same 375px stage. */
+@media (max-width: 991.98px) {
+	.amfc-pl-hero .amfc-vl-hero__ellipse { left: -309px; top: 517px; width: 1001px; height: 1001px; }
+	.amfc-pl-hero .amfc-vl-hero__man { left: 92px; top: 355px; width: 290px; height: 362px; }
+	.amfc-pl-hero__coins { left: 6px; top: 580px; width: 160px; }
+	.amfc-pl-hero__star--top { left: 170px; top: 350px; width: 24px; }
+	.amfc-pl-hero__star--right { left: 335px; top: 395px; width: 28px; }
+	.amfc-pl-hero .amfc-vl-hero__subtitle { top: 208px; }
+	.amfc-pl-hero .amfc-vl-tag { padding: 0 0 0 9px; }
+	.amfc-pl-hero .amfc-vl-tag--term { left: 29px; top: 339px; width: 110px; height: 53px; }
+	.amfc-pl-hero .amfc-vl-tag--max { left: 215px; top: 290px; width: 127px; height: 59px; }
+}
+
+/* Personal loan requirements: same hover behaviour as the vehicle page (art grows, fist lifts, head
+   nods). The third picture gets two sparkles by the coins, shown and blinking only on hover. */
+.amfc-pl-hero ~ .amfc-vl-sheet .amfc-vl-requirements__item:first-child .amfc-vl-requirements__art { scale: 1; }
+.amfc-vl-requirements__head.amfc-pl-requirements__head { transform-origin: 45.6% 60.5%; /* the neck: (292, 387) of the 640px canvas */ }
+/* Two classes plus the element beat `.amfc-vl-requirements__art img`, which sizes layers to the full canvas. */
+.amfc-vl-requirements__art img.amfc-pl-requirements__spark { inset: auto; z-index: 2; opacity: 0; }
+.amfc-vl-requirements__art img.amfc-pl-requirements__spark--lg { top: 132px; right: 22px; width: 30px; height: auto; }
+.amfc-vl-requirements__art img.amfc-pl-requirements__spark--sm { top: 172px; right: 4px; width: 18px; height: auto; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.amfc-vl-requirements__art img.amfc-pl-requirements__spark { transition: opacity 200ms ease-out; }
+	.amfc-vl-requirements__item:hover img.amfc-pl-requirements__spark--lg { opacity: 1; animation: amfc-vl-blink 0.9s ease-in-out infinite; }
+	.amfc-vl-requirements__item:hover img.amfc-pl-requirements__spark--sm { opacity: 1; animation: amfc-vl-blink 0.9s ease-in-out 0.3s infinite; }
+}
